@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>habibbentoumi12-maker — GitHub</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --link: #58a6ff;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; }
+
+    /* NAV */
+    header {
+      background: #161b22;
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo svg { fill: #f0f6fc; width: 32px; height: 32px; }
+    .nav-search input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 5px 12px;
+      font-size: 14px;
+      width: 280px;
+      outline: none;
+    }
+    .nav-search input:focus { border-color: var(--link); box-shadow: 0 0 0 3px rgba(88,166,255,.12); }
+    .nav-links a {
+      color: var(--text); text-decoration: none;
+      padding: 6px 8px; border-radius: 6px; font-weight: 600;
+    }
+    .nav-links a:hover { background: rgba(177,186,196,.12); }
+    .nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .nav-icon-btn {
+      background: transparent; border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); cursor: pointer;
+      width: 32px; height: 32px; display: flex; align-items: center;
+      justify-content: center; position: relative;
+    }
+    .nav-icon-btn svg { fill: var(--text); width: 16px; height: 16px; }
+    .notif-dot {
+      position: absolute; top: 4px; right: 4px;
+      width: 7px; height: 7px;
+      background: var(--link); border-radius: 50%;
+      border: 1.5px solid #161b22;
+    }
+    .nav-avatar { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 2px solid var(--border); }
+    .nav-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* LAYOUT */
+    .page-wrap {
+      max-width: 1280px; margin: 0 auto; padding: 24px 16px;
+      display: grid; grid-template-columns: 296px 1fr; gap: 24px;
+    }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .profile-avatar { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 2px solid var(--border); }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name h1 { font-size: 20px; font-weight: 600; color: #f0f6fc; margin-top: 12px; }
+    .profile-name .login { font-size: 20px; font-weight: 300; color: var(--muted); }
+    .profile-bio { font-size: 14px; color: var(--text); margin-top: 8px; }
+    .btn-follow {
+      display: block; width: 100%; padding: 5px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); font-size: 14px;
+      font-weight: 600; cursor: pointer; margin-top: 12px;
+    }
+    .btn-follow:hover { background: rgba(177,186,196,.12); }
+    .profile-stats { display: flex; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .profile-stats a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .profile-stats a:hover { color: var(--link); text-decoration: underline; }
+    .sidebar-section { border-top: 1px solid var(--border); padding-top: 16px; }
+    .sidebar-section h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .repo-item { display: flex; align-items: center; gap: 6px; color: var(--link); font-size: 12px; font-weight: 600; text-decoration: none; padding: 2px 0; }
+    .repo-item:hover { text-decoration: underline; }
+    .repo-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* MAIN */
+    .main-col { display: flex; flex-direction: column; gap: 20px; }
+
+    /* CERT CARD */
+    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .cert-card-header { padding: 20px 24px 0; display: flex; align-items: center; gap: 10px; }
+    .cert-card-header h2 { font-size: 18px; font-weight: 600; color: #f0f6fc; }
+    .cert-card-header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .cert-badge-row { display: flex; gap: 8px; padding: 12px 24px 0; }
+    .cert-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(56,139,253,.15); border: 1px solid rgba(56,139,253,.35);
+      color: var(--link); font-size: 12px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .cert-badge-green { background: rgba(35,134,54,.15); border-color: rgba(35,134,54,.4); color: #3fb950; }
+    .cert-img-wrap {
+      margin: 16px 24px 24px;
+      border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; background: #010409;
+    }
+    .cert-img-wrap img { width: 100%; display: block; }
+
+    /* CONTRIBUTION GRAPH */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+    .card-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .card-title a { font-size: 12px; color: var(--link); text-decoration: none; font-weight: 400; }
+    .contrib-grid { display: grid; grid-template-columns: repeat(52, 1fr); gap: 2px; }
+    .contrib-cell { aspect-ratio: 1; border-radius: 2px; background: #161b22; border: 1px solid rgba(27,31,35,.06); }
+    .c1 { background: #0e4429; } .c2 { background: #006d32; }
+    .c3 { background: #26a641; } .c4 { background: #39d353; }
+    .contrib-legend { display: flex; gap: 4px; align-items: center; justify-content: flex-end; margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .contrib-legend-cell { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* PINNED REPOS */
+    .pinned-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pinned-repo {
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; display: flex; flex-direction: column;
+      gap: 8px; background: var(--bg); transition: border-color .15s;
+    }
+    .pinned-repo:hover { border-color: var(--link); }
+    .pinned-repo-name { color: var(--link); font-weight: 600; font-size: 14px; text-decoration: none; }
+    .pinned-repo-name:hover { text-decoration: underline; }
+    .pinned-repo-desc { font-size: 12px; color: var(--muted); }
+    .pinned-repo-meta { display: flex; gap: 12px; font-size: 12px; color: var(--muted); align-items: center; }
+    .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 3px; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 24px 16px; text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 6px; }
+    footer a:hover { color: var(--link); text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .pinned-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-logo">
+    <svg height="32" viewBox="0 0 16 16" width="32">
+      <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/>
+    </svg>
+  </div>
+  <div class="nav-search">
+    <input type="text" placeholder="Type / to search" />
+  </div>
+  <nav class="nav-links">
+    <a href="#">Pull requests</a>
+    <a href="#">Issues</a>
+    <a href="#">Marketplace</a>
+    <a href="#">Explore</a>
+  </nav>
+  <div class="nav-right">
+    <button class="nav-icon-btn">
+      <div class="notif-dot"></div>
+      <svg viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 1.985-1.75c.017-.137-.097-.25-.235-.25h-3.5c-.138 0-.252.113-.235.25A2 2 0 0 0 8 16ZM1.5 3a.5.5 0 0 1 .5-.5h.5v.5a1 1 0 0 0 2 0V2.5H6v.5a1 1 0 0 0 2 0V2.5h1.5v.5a1 1 0 0 0 2 0V2.5H12a.5.5 0 0 1 .5.5v1l1 1v6l-1 1H3.5l-1-1V5l-1-1V3Z"/></svg>
+    </button>
+    <button class="nav-icon-btn">
+      <svg viewBox="0 0 16 16"><path d="M7.75 2a.75.75 0 0 1 .75.75V7h4.25a.75.75 0 0 1 0 1.5H8.5v4.25a.75.75 0 0 1-1.5 0V8.5H2.75a.75.75 0 0 1 0-1.5H7V2.75A.75.75 0 0 1 7.75 2Z"/></svg>
+    </button>
+    <div class="nav-avatar">
+      <!-- REPLACE src WITH YOUR PROFILE PHOTO PATH -->
+      <img src="habib.png" alt="Profile" />
+    </div>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="profile-avatar">
+      <!-- REPLACE src WITH YOUR PROFILE PHOTO PATH -->
+      <img src="habib.png" alt="habibbentoumi12-maker" />
+    </div>
+    <div class="profile-name">
+      <h1>Habib Bentoumi</h1>
+      <span class="login">habibbentoumi12-maker</span>
+    </div>
+    <p class="profile-bio">Full-stack developer · Building landing pages &amp; portfolios · Open to work </p>
+    <button class="btn-follow">Follow</button>
+    <div class="profile-stats">
+      <span><a href="#">7</a> repositories</span>
+      <span>·</span>
+      <span><a href="#">12</a> followers</span>
+      <span>·</span>
+      <span><a href="#">5</a> following</span>
+    </div>
+    <div class="sidebar-section">
+      <h3> Pinned repositories</h3>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <a class="repo-item" href="#"><span class="repo-dot" style="background:#f1e05a"></span>habibs-portfolio</a>
+        <a class="repo-item" href="#"><span class="repo-dot" style="background:#e34c26"></span>landing.pagee</a>
+        <a class="repo-item" href="#"><span class="repo-dot" style="background:#3178c6"></span>optic-landing</a>
+        <a class="repo-item" href="#"><span class="repo-dot" style="background:#e34c26"></span>landing_page.html</a>
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <h3> Achievements</h3>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <span style="font-size:22px"></span>
+        <span style="font-size:22px"></span>
+        <span style="font-size:22px"></span>
+        <span style="font-size:22px"></span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-col">
+
+    <!-- CERTIFICATE CARD -->
+    <div class="cert-card">
+      <div class="cert-card-header">
+        <div style="font-size:28px"></div>
+        <div>
+          <h2>Congrats on your Certificate</h2>
+          <p>Achievement unlocked · Verified credential · May 2026</p>
+        </div>
+      </div>
+      <div class="cert-badge-row">
+        <span class="cert-badge">✦ Verified</span>
+        <span class="cert-badge cert-badge-green">✓ Completed</span>
+        <span class="cert-badge" style="background:rgba(188,140,255,.12);border-color:rgba(188,140,255,.3);color:#d2a8ff;">🎓 Certificate</span>
+      </div>
+      <div class="cert-img-wrap">
+        <!-- REPLACE src WITH YOUR CERTIFICATE IMAGE PATH -->
+        <img src="GITHUB-certification.PNG" alt="Certificate" />
+      </div>
+    </div>
+
+    <!-- CONTRIBUTION GRAPH -->
+    <div class="card">
+      <div class="card-title">
+        <span>167 contributions in the last year</span>
+        <a href="#">Contribution settings ▾</a>
+      </div>
+      <div class="contrib-grid" id="cgrid"></div>
+      <div class="contrib-legend">
+        Less
+        <div class="contrib-legend-cell" style="background:#161b22;border:1px solid #30363d;"></div>
+        <div class="contrib-legend-cell c1"></div>
+        <div class="contrib-legend-cell c2"></div>
+        <div class="contrib-legend-cell c3"></div>
+        <div class="contrib-legend-cell c4"></div>
+        More
+      </div>
+    </div>
+
+    <!-- PINNED REPOS -->
+    <div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;">
+        <span>Pinned</span>
+        <a href="#" style="font-size:12px;color:var(--link);text-decoration:none;">Customize your pins</a>
+      </div>
+      <div class="pinned-grid">
+        <div class="pinned-repo">
+          <a class="pinned-repo-name" href="#">habibs-portfolio</a>
+          <p class="pinned-repo-desc">Personal developer portfolio with projects and skills showcase.</p>
+          <div class="pinned-repo-meta"><span><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span><span>⭐ 2</span></div>
+        </div>
+        <div class="pinned-repo">
+          <a class="pinned-repo-name" href="#">optic-landing</a>
+          <p class="pinned-repo-desc">Clean modern landing page for optics/eyewear brand.</p>
+          <div class="pinned-repo-meta"><span><span class="lang-dot" style="background:#e34c26"></span>HTML</span><span>⭐ 1</span></div>
+        </div>
+        <div class="pinned-repo">
+          <a class="pinned-repo-name" href="#">landing.pagee</a>
+          <p class="pinned-repo-desc">Responsive multi-section landing page template.</p>
+          <div class="pinned-repo-meta"><span><span class="lang-dot" style="background:#e34c26"></span>HTML</span><span>⭐ 3</span></div>
+        </div>
+        <div class="pinned-repo">
+          <a class="pinned-repo-name" href="#">happy_birthday_oumalimaa</a>
+          <p class="pinned-repo-desc">A heartfelt birthday surprise page 🎂</p>
+          <div class="pinned-repo-meta"><span><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span><span>⭐ 1</span></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <span>© 2026 GitHub, Inc.</span>
+  <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Security</a>
+  <a href="#">Status</a><a href="#">Docs</a><a href="#">Contact</a>
+  <br/><a href="#">Do not share my personal information</a>
+</footer>
+
+<script>
+  const grid = document.getElementById('cgrid');
+  const levels = [null,'c1','c2','c3','c4'];
+  const weights = [0.55,0.2,0.12,0.08,0.05];
+  function pick() {
+    let r = Math.random(), acc = 0;
+    for (let i = 0; i < weights.length; i++) { acc += weights[i]; if (r < acc) return levels[i]; }
+    return null;
+  }
+  for (let i = 0; i < 52*7; i++) {
+    const d = document.createElement('div');
+    const l = pick();
+    d.className = 'contrib-cell' + (l ? ' '+l : '');
+    grid.appendChild(d);
+  }
+</script>
+
+</body>
+</html>
